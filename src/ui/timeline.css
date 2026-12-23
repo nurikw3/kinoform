@@ -1,0 +1,99 @@
+.desk { margin-top: 1rem; border-block: 1px solid var(--ink); padding-block: var(--gap); }
+.transport { display: flex; align-items: center; gap: 1rem; padding-bottom: var(--gap); }
+.play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.play::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.95rem;
+  margin-left: 0.2rem;
+  background: var(--paper-light);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.play.is-playing::before { margin-left: 0; clip-path: polygon(0 0, 33% 0, 33% 100%, 67% 100%, 67% 0, 100% 0, 100% 100%, 67% 100%, 33% 100%, 0 100%); }
+.clock { font: 500 var(--text-title) / 1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clock-total { font-size: var(--text-small); color: var(--ink-soft); }
+.hint { margin-left: auto; font-size: var(--text-small); color: var(--ink-soft); text-align: right; }
+
+.timeline {
+  display: grid;
+  grid-template-columns: var(--label-column) minmax(0, 1fr);
+  padding-right: 1.25rem;
+  touch-action: pan-y;
+}
+.row-label {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  font-size: var(--text-small);
+  font-weight: 600;
+  border-top: 1px solid var(--rule);
+}
+.row-label--ruler { grid-row: 1; border-top: 0; }
+.ruler, .track { grid-column: 2; }
+.ruler { grid-row: 1; position: relative; height: 2.5rem; }
+.ticks { position: absolute; inset: 0; pointer-events: none; }
+.tick { position: absolute; top: 0; translate: -50% 0; font: 400 var(--text-tiny) / 1.4 var(--font-mono); color: var(--ink-soft); white-space: nowrap; }
+
+/* The thumb centre travels exactly from 0% to 100% of the track column. */
+.scrubber {
+  appearance: none;
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--thumb) / -2);
+  width: calc(100% + var(--thumb));
+  height: 1.25rem;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+.scrubber::-webkit-slider-runnable-track { height: 1.25rem; background: linear-gradient(var(--ink), var(--ink)) bottom / calc(100% - var(--thumb)) 1px no-repeat; }
+.scrubber::-moz-range-track { height: 1px; background: var(--ink); }
+.scrubber::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: 1.25rem; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); }
+.scrubber::-moz-range-thumb { width: var(--thumb); height: 1.25rem; border: 0; border-radius: 0; background: var(--ink); }
+
+.track { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 2rem; padding-block: 3px; border-top: 1px solid var(--rule); cursor: ew-resize; }
+.lane { position: relative; height: 1.5rem; }
+.mark {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  min-width: 0.625rem;
+  overflow: hidden;
+  padding: 0 0.4rem;
+  border: 0;
+  border-left: 3px solid var(--error);
+  border-radius: var(--radius);
+  background: var(--error-wash);
+  color: var(--error);
+  font: 500 var(--text-tiny) / 1.5rem var(--font-mono);
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mark--warning { border: 2px dashed var(--warning); background: var(--paper-light); color: var(--warning); line-height: calc(1.5rem - 4px); }
+.mark:hover { filter: brightness(0.95); }
+.mark.is-active { background: var(--error); color: var(--paper-light); }
+.mark--warning.is-active { background: var(--warning-wash); border-color: var(--ink); color: var(--ink); }
+.mark[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--ink); }
+.mark:focus-visible { outline-offset: 0; z-index: 1; }
+
+.overlay { grid-column: 2; position: relative; pointer-events: none; }
+.playhead { position: absolute; top: 2.5rem; bottom: 0; width: 1px; background: var(--ink); }
+.after-result { margin-left: var(--label-column); padding-top: 0.5rem; border-top: 1px solid var(--rule); font-weight: 550; color: var(--clean); }
+.after-result.has-errors { color: var(--error); }
+.after-result.has-warnings { color: var(--warning); }
+
+@media (max-width: 760px) {
+  .hint { display: none; }
+  .after-result { margin-left: 0; }
+  .timeline { padding-right: 0.75rem; }
+}

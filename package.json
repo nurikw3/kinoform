@@ -1,0 +1,51 @@
+{
+  "name": "kinoform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finds what went wrong in AI-written Three.js animations, and when",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nurikw3/kinoform.git"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "keywords": [
+    "threejs",
+    "3d",
+    "animation",
+    "linter",
+    "ai-agents",
+    "mcp",
+    "rapier"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "lint:scene": "node cli/lint.ts",
+    "storyboard": "node cli/storyboard.ts",
+    "mcp": "node cli/mcp.ts"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
