@@ -14,8 +14,12 @@
   text-align: left;
 }
 .issue--warning { border-left-style: dashed; border-left-color: var(--warning); }
+.issue--fixed { border-left-color: var(--clean); }
+.issue--fixed .issue-rule { color: var(--clean); }
+.issue--fixed .issue-message { font-weight: 400; color: var(--ink-soft); }
 .issue:hover { background: var(--paper); }
 .issue.is-active { border-left-color: var(--error); background: var(--error-wash); }
+.issue--fixed.is-active { border-left-color: var(--clean); background: var(--paper); }
 .issue--warning.is-active { border-left-color: var(--warning); background: var(--warning-wash); }
 .issue[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--ink); }
 .issue:focus-visible { outline-offset: -2px; }

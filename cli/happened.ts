@@ -2,13 +2,17 @@ import { Mesh, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import type { BakedScene, SubjectSummary } from '../src/core/types.ts';
 import { crowdsOf, stemOf } from '../src/lint/crowd.ts';
+import { visibleAtEnd } from './at-end.ts';
 
 /** Metres: anything less is not a move worth telling. */
 const MOVED = 0.02;
 /** Degrees. */
 const TIPPED = 5;
 const TIPPED_OVER = 45;
-/** Lines about subjects; with the header, the count of the rest and the closing line the block has eight. */
+/** Degrees from upright at the end: below the first it still stands, from the second it is down. */
+const LEANING = 15;
+const FALLEN = 60;
+/** Lines about subjects, besides the header, the count of the rest, the state at the end and the closing line. */
 const MAX_LINES = 5;
 const SHOWN_UNGROUPED = 6;
 
@@ -83,6 +87,21 @@ function interest({ summary, distance }: Told): number {
   return distance + summary.tilt / 90 + (1 - summary.inFrame) * 2 + summary.hidden * 2 + Number(summary.partsMoved);
 }
 
+function stateOf({ summary, object }: Told, visible: number | null): string {
+  const degrees = Math.round(summary.tilt);
+  const stands = isBall(object) ? ''
+    : summary.tilt < LEANING ? `still upright (tilt ${degrees}°)`
+    : summary.tilt < FALLEN ? `tipped ${degrees}° but not down` : `fallen (tilt ${degrees}°)`;
+  const seen = visible === null ? '' : `${percent(visible)} visible`;
+  return `${summary.name}: ${[stands, seen].filter(Boolean).join(', ') || 'nothing to see'}`;
+}
+
+/** The last frame, which the shares over the whole scene do not show: did it fall, and can one tell? */
+function lineForEnd(baked: BakedScene, told: readonly Told[]): string {
+  const visible = visibleAtEnd(baked, told.map(({ object }) => object));
+  return `At the end: ${told.map((one, i) => stateOf(one, visible[i]!)).join('; ')}`;
+}
+
 /** A short account of what became of the subjects, for a reader to hold against what was asked. */
 export function happened(subjects: readonly SubjectSummary[], baked: BakedScene): string[] {
   if (subjects.length === 0) return [];
@@ -119,5 +138,7 @@ export function happened(subjects: readonly SubjectSummary[], baked: BakedScene)
   const hasCrowd = chosen.some(([, members]) => members.length > 1);
   if (left > 0) lines.push(`${left} more subjects left out; --json has them all`);
   else if (hasCrowd) lines.push('--json has every subject separately');
+  const eventful = single.filter((told) => !quiet.has(told));
+  if (eventful.length) lines.push(lineForEnd(baked, eventful));
   return [...lines, COMPARE];
 }

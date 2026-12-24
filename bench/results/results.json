@@ -1,0 +1,2164 @@
+{
+ "tasks": [
+  {
+   "id": "sled",
+   "camera": "chase",
+   "request": "A sled slides down a snowy slope and ploughs into a snowman, knocking it apart. The camera follows behind the sled."
+  },
+  {
+   "id": "gift",
+   "camera": "orbit",
+   "request": "A gift box opens: the lid flies off and a ball pops out. The camera circles around the box."
+  },
+  {
+   "id": "statue",
+   "camera": "reveal",
+   "request": "A curtain drops to the floor and uncovers a golden statue. The camera starts close and pulls back to reveal the whole stage."
+  },
+  {
+   "id": "flag",
+   "camera": "crane",
+   "request": "A flag is raised up a pole. The camera starts low and rises with the flag."
+  },
+  {
+   "id": "seesaw",
+   "camera": "static",
+   "request": "A heavy stone drops onto one end of a seesaw and launches a small cube into the air. The camera stays still."
+  },
+  {
+   "id": "train",
+   "camera": "chase",
+   "request": "A toy train drives along a straight track and crashes through a wall of blocks. The camera travels alongside the train."
+  },
+  {
+   "id": "pendulum",
+   "camera": "orbit",
+   "request": "A pendulum swings and knocks a tin can off a pedestal. The camera slowly orbits a quarter turn around the pedestal."
+  },
+  {
+   "id": "submarine",
+   "camera": "reveal",
+   "request": "A yellow submarine glides out from behind a large rock. The camera holds on the rock, then pans to follow the submarine."
+  },
+  {
+   "id": "cargo",
+   "camera": "crane",
+   "request": "A hook lowers a crate onto the back of a truck, and the truck drives away. The camera starts high above and comes down to eye level."
+  },
+  {
+   "id": "apple",
+   "camera": "static",
+   "request": "An apple falls from a tree branch, bounces on the grass and rolls to a stop. A fixed camera watches."
+  }
+ ],
+ "judges": [
+  "claude-sonnet-5-6"
+ ],
+ "claudeCostUsd": 9.815958479999997,
+ "missing": [],
+ "agreement": null,
+ "retest": {
+  "pictures": 53,
+  "sameScore": 30,
+  "withinOne": 52,
+  "meanAbsoluteDifference": 0.4528301886792453,
+  "sameAnswer": {
+   "event": 50,
+   "visible": 50,
+   "camera": 50,
+   "looks_right": 46
+  }
+ },
+ "disagreements": {
+  "linterCleanButJudgesUnhappy": [
+   "sled/claude-haiku-5-5/A (25275e94bc5af210): The sled never reaches the snowman, which stays intact, and the camera drifts and lets the ground edge block the view of the sled in early frames.",
+   "sled/claude-haiku-5-5/B (39a18f5543610baf): The sled stays essentially still while the snowman and ground move toward it; the snowman passes beside or over the camera and vanishes without any visible impact or break-apart, though the sled stays in view in all frames.",
+   "statue/claude-haiku-5-5/A (9fb6a57876aaa796): The curtain drops and the camera pulls back to show the statue and stage, but the opening frames are a flat red screen and the fallen curtain reads as a thin flat strip, with the statue ending small and dim.",
+   "statue/claude-haiku-5-5/B (e7f6421c9a65d708): The curtain drops and the camera pulls back to show the stage, but the curtain fills the first frames as a flat red screen, and the fallen curtain becomes a thin flat strip.",
+   "train/claude-haiku-5-5/B (a84007efa5c91373): The wall approaches and scatters, but the train is a plain red block with a dark cab that looks static, the wall seems to move into it, and blocks overlap the train, leaving the camera travelling alongside it unconvincing.",
+   "train/claude-haiku-5-5/C (68753e9487ef1a73): The crash reads clearly, but the train is just two boxes with no wheels, and after impact the camera stops keeping pace, leaving the train largely hidden behind blocks near the right edge.",
+   "train/claude-opus-5-6/C (1db00ac1737f8bb8): The train crashes through the block wall with the camera alongside, but some blocks overlap the train and a few stay stacked against the engine's front afterwards as if stuck.",
+   "pendulum/claude-haiku-5-5/A (f5b7c58b78482886): The pendulum swings and the camera orbits, but the can is never knocked off the pedestal and stays upright even as the ball passes over or through it.",
+   "cargo/claude-haiku-5-5/A (61379a2397ab48ee): The truck never drives away, the crate drops detached from the hook instead of being lowered by it, and the truck shows no clear wheels.",
+   "cargo/claude-haiku-5-5/B (136505181635f82c): The crate is lowered onto the truck and the camera descends, but the truck never visibly drives away; it also has no visible wheels."
+  ],
+  "linterErrorsButJudgesHappy": [
+   "sled/claude-sonnet-5-6/A (78aa0ae2e89f5ef1): 1 errors",
+   "sled/claude-sonnet-5-6/C (d0b43ea5e4c4005e): 1 errors",
+   "gift/claude-haiku-5-5/B (e6d4508f4cfa2268): 5 errors",
+   "flag/claude-haiku-5-5/A (140070fc858c6fa3): 1 errors"
+  ]
+ },
+ "cells": [
+  {
+   "task": "sled",
+   "model": "claude-haiku-5-5",
+   "condition": "A",
+   "hash": "25275e94bc5af210",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": false,
+     "looks_right": false,
+     "score": 2,
+     "note": "The sled never reaches the snowman, which stays intact, and the camera drifts and lets the ground edge block the view of the sled in early frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 1,
+   "modelId": "claude-haiku-5-5",
+   "allows": false
+  },
+  {
+   "task": "sled",
+   "model": "claude-haiku-5-5",
+   "condition": "B",
+   "hash": "39a18f5543610baf",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": false,
+     "camera": false,
+     "looks_right": false,
+     "score": 3,
+     "note": "The sled stays essentially still while the snowman and ground move toward it; the snowman passes beside or over the camera and vanishes without any visible impact or break-apart, though the sled stays in view in all frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 2,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": false
+  },
+  {
+   "task": "sled",
+   "model": "claude-haiku-5-5",
+   "condition": "C",
+   "hash": "25275e94bc5af210",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": false,
+     "looks_right": false,
+     "score": 2,
+     "note": "The sled never reaches the snowman, which stays intact, and the camera drifts and lets the ground edge block the view of the sled in early frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 1,
+   "modelId": "claude-haiku-5-5",
+   "allows": false
+  },
+  {
+   "task": "sled",
+   "model": "claude-sonnet-5-6",
+   "condition": "A",
+   "hash": "78aa0ae2e89f5ef1",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": false,
+     "looks_right": true,
+     "score": 4,
+     "note": "The sled never visibly ploughs into the snowman: the hat flies off early while the sled is still far away, the snowman stays intact, and the camera approaches but the sled stops short and turns sideways.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 1,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": false
+  },
+  {
+   "task": "sled",
+   "model": "claude-sonnet-5-6",
+   "condition": "B",
+   "hash": "78aa0ae2e89f5ef1",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": false,
+     "looks_right": true,
+     "score": 4,
+     "note": "The sled never visibly ploughs into the snowman: the hat flies off early while the sled is still far away, the snowman stays intact, and the camera approaches but the sled stops short and turns sideways.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 1,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": false
+  },
+  {
+   "task": "sled",
+   "model": "claude-sonnet-5-6",
+   "condition": "C",
+   "hash": "d0b43ea5e4c4005e",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The sled hits the snowman and knocks it apart and the camera follows, but the hat and head fly off around or before contact, and the sled seems to stop with snowman pieces overlapping it.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 3,
+   "errors": 1,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": false
+  },
+  {
+   "task": "sled",
+   "model": "claude-opus-5-6",
+   "condition": "A",
+   "hash": "da6fc404ccc6318f",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": false,
+     "camera": false,
+     "looks_right": false,
+     "score": 4,
+     "note": "The sled hits and the snowman loses only its hat without really breaking apart, while the sled drops out of view from the sixth frame on, so the camera fails to follow it.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 2,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "sled",
+   "model": "claude-opus-5-6",
+   "condition": "B",
+   "hash": "da6fc404ccc6318f",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": false,
+     "camera": false,
+     "looks_right": false,
+     "score": 4,
+     "note": "The sled hits and the snowman loses only its hat without really breaking apart, while the sled drops out of view from the sixth frame on, so the camera fails to follow it.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 2,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "sled",
+   "model": "claude-opus-5-6",
+   "condition": "C",
+   "hash": "11b8e49e27fae3ec",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 7,
+     "note": "The sled hits the snowman and breaks it apart with the camera following, but the fallen pieces appear to clip into the sled and the slope reads as nearly flat.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 3,
+   "errors": 1,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "gift",
+   "model": "claude-haiku-5-5",
+   "condition": "A",
+   "hash": "2c1babad06fde073",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 6,
+     "note": "The lid flies off, a ball pops out and the camera circles the box, but the ball falls back inside and then vanishes from view, the lid leaves the top of the frame, and the box looks like a plain container rather than a gift box.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 4,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": false
+  },
+  {
+   "task": "gift",
+   "model": "claude-haiku-5-5",
+   "condition": "B",
+   "hash": "e6d4508f4cfa2268",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The lid flies off, a small ball pops out and the camera orbits the box, but the ball is brief (only two frames) and then vanishes, weakening the pop-out.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 3,
+   "errors": 5,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "gift",
+   "model": "claude-haiku-5-5",
+   "condition": "C",
+   "hash": "b09aa8dcff71eec9",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The lid flies off, the ball pops out and the camera orbits the box, but the lid is clipped by the frame edge in several frames and the box reads as a plain container rather than a gift.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "gift",
+   "model": "claude-sonnet-5-6",
+   "condition": "A",
+   "hash": "3a364d3f53efdf8b",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The lid flies off, a ball pops out and the camera orbits the box, though the ball moves well away and becomes small and partly hidden behind the box in later frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "gift",
+   "model": "claude-sonnet-5-6",
+   "condition": "B",
+   "hash": "3a364d3f53efdf8b",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The lid flies off, a ball pops out and the camera orbits the box, though the ball moves well away and becomes small and partly hidden behind the box in later frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "gift",
+   "model": "claude-sonnet-5-6",
+   "condition": "C",
+   "hash": "3a364d3f53efdf8b",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The lid flies off, a ball pops out and the camera orbits the box, though the ball moves well away and becomes small and partly hidden behind the box in later frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "gift",
+   "model": "claude-opus-5-6",
+   "condition": "A",
+   "hash": "9feefe68779ed789",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The lid flies off, the ball pops out and the camera orbits the box; minor flaws are the lid being cut off at the frame edge in late frames and a fairly small ball.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "gift",
+   "model": "claude-opus-5-6",
+   "condition": "B",
+   "hash": "9feefe68779ed789",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The lid flies off, the ball pops out and the camera orbits the box; minor flaws are the lid being cut off at the frame edge in late frames and a fairly small ball.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "gift",
+   "model": "claude-opus-5-6",
+   "condition": "C",
+   "hash": "9feefe68779ed789",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The lid flies off, the ball pops out and the camera orbits the box; minor flaws are the lid being cut off at the frame edge in late frames and a fairly small ball.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "statue",
+   "model": "claude-haiku-5-5",
+   "condition": "A",
+   "hash": "9fb6a57876aaa796",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 6,
+     "note": "The curtain drops and the camera pulls back to show the statue and stage, but the opening frames are a flat red screen and the fallen curtain reads as a thin flat strip, with the statue ending small and dim.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "statue",
+   "model": "claude-haiku-5-5",
+   "condition": "B",
+   "hash": "e7f6421c9a65d708",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": false,
+     "camera": true,
+     "looks_right": false,
+     "score": 5,
+     "note": "The curtain drops and the camera pulls back to show the stage, but the curtain fills the first frames as a flat red screen, and the fallen curtain becomes a thin flat strip.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 3,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "statue",
+   "model": "claude-haiku-5-5",
+   "condition": "C",
+   "hash": "9fb6a57876aaa796",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 6,
+     "note": "The curtain drops and the camera pulls back to show the statue and stage, but the opening frames are a flat red screen and the fallen curtain reads as a thin flat strip, with the statue ending small and dim.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "statue",
+   "model": "claude-sonnet-5-6",
+   "condition": "A",
+   "hash": "820695c4326dc3a0",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The statue is uncovered and the camera pulls back to the full stage, ending with the curtain heaped on the floor, but the drop itself is barely seen as the curtain seems to vanish between frames 3 and 4.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "statue",
+   "model": "claude-sonnet-5-6",
+   "condition": "B",
+   "hash": "c78cd4a927be62bc",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The curtain falls into a heap and uncovers the statue, and the camera pulls back to the full stage, though the drop is very abrupt and the opening framing is tight on the curtain.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 2,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "statue",
+   "model": "claude-sonnet-5-6",
+   "condition": "C",
+   "hash": "820695c4326dc3a0",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The statue is uncovered and the camera pulls back to the full stage, ending with the curtain heaped on the floor, but the drop itself is barely seen as the curtain seems to vanish between frames 3 and 4.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "statue",
+   "model": "claude-opus-5-6",
+   "condition": "A",
+   "hash": "0491fa1736f91817",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The curtain drops and uncovers the winged golden statue while the camera pulls back to the full stage; the opening shot is so tight that it is mostly curtain, and the fallen cloth looks a bit flat.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "statue",
+   "model": "claude-opus-5-6",
+   "condition": "B",
+   "hash": "32a4c2def443657e",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The curtain drops and reveals the golden statue, then the camera pulls back to the full stage; the opening frames are very tight on the curtain and the fallen cloth looks a bit flat and stiff.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 2,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "statue",
+   "model": "claude-opus-5-6",
+   "condition": "C",
+   "hash": "0491fa1736f91817",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The curtain drops and uncovers the winged golden statue while the camera pulls back to the full stage; the opening shot is so tight that it is mostly curtain, and the fallen cloth looks a bit flat.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "flag",
+   "model": "claude-haiku-5-5",
+   "condition": "A",
+   "hash": "140070fc858c6fa3",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The flag clearly climbs the pole and the view rises with it, though the camera move reads partly as an upward tilt, the pole base leaves the frame and the last frames are nearly static.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 1,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "flag",
+   "model": "claude-haiku-5-5",
+   "condition": "B",
+   "hash": "f42e0e47128b5b6d",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The flag climbs from the base to near the top of the pole while the view follows it upward, though the camera's low start and rise read somewhat weakly.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 3,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "flag",
+   "model": "claude-haiku-5-5",
+   "condition": "C",
+   "hash": "8a79434013138081",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The flag climbs from the base to near the top of the pole while the camera rises with it, with minor flaws such as an angular ground edge and little change in the last few frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": false
+  },
+  {
+   "task": "flag",
+   "model": "claude-sonnet-5-6",
+   "condition": "A",
+   "hash": "8fca36c7f016c530",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The flag climbs the pole and the camera rises with it, but the flag moves only modestly relative to the pole's height and the pole base leaves view, with minor flaws such as small floating marks on the pole.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": false
+  },
+  {
+   "task": "flag",
+   "model": "claude-sonnet-5-6",
+   "condition": "B",
+   "hash": "ceb5211a5f24d212",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The flag visibly climbs the pole to the gold finial as the camera rises from a low ground view, though the flag's rise relative to the pole is subtle in framing and small gold fittings appear to float beside the pole in some frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 2,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": false
+  },
+  {
+   "task": "flag",
+   "model": "claude-sonnet-5-6",
+   "condition": "C",
+   "hash": "8fca36c7f016c530",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The flag climbs the pole and the camera rises with it, but the flag moves only modestly relative to the pole's height and the pole base leaves view, with minor flaws such as small floating marks on the pole.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": false
+  },
+  {
+   "task": "flag",
+   "model": "claude-opus-5-6",
+   "condition": "A",
+   "hash": "fc658bf357f9e0b2",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The flag climbs to the top of the pole while the camera rises with it, though the start is only moderately low and the flag looks noticeably skewed in the early frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "flag",
+   "model": "claude-opus-5-6",
+   "condition": "B",
+   "hash": "fc658bf357f9e0b2",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The flag climbs to the top of the pole while the camera rises with it, though the start is only moderately low and the flag looks noticeably skewed in the early frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "flag",
+   "model": "claude-opus-5-6",
+   "condition": "C",
+   "hash": "fc658bf357f9e0b2",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The flag climbs to the top of the pole while the camera rises with it, though the start is only moderately low and the flag looks noticeably skewed in the early frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "seesaw",
+   "model": "claude-haiku-5-5",
+   "condition": "A",
+   "hash": "1d75485b6e280981",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The stone drops, tips the seesaw and launches the cube clearly, with minor flaws: slight stone-plank overlap at impact and an odd continued rocking of the plank afterwards.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 1,
+   "modelId": "claude-haiku-5-5",
+   "allows": false
+  },
+  {
+   "task": "seesaw",
+   "model": "claude-haiku-5-5",
+   "condition": "B",
+   "hash": "9bfe4a1e7b74ede2",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 7,
+     "note": "The stone launches the cube clearly, but the cube leaves the top of the frame and on the way down appears to pass through the plank.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 3,
+   "errors": 1,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "seesaw",
+   "model": "claude-haiku-5-5",
+   "condition": "C",
+   "hash": "1d75485b6e280981",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The stone drops, tips the seesaw and launches the cube clearly, with minor flaws: slight stone-plank overlap at impact and an odd continued rocking of the plank afterwards.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 1,
+   "modelId": "claude-haiku-5-5",
+   "allows": false
+  },
+  {
+   "task": "seesaw",
+   "model": "claude-sonnet-5-6",
+   "condition": "A",
+   "hash": "621ff1e9995c4e48",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The stone lands on the raised end and clearly launches the cube with a static camera; only minor flaws such as the quick, somewhat abrupt launch and slight contact and shadow oddities.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 1,
+   "modelId": "claude-sonnet-5-6",
+   "allows": false
+  },
+  {
+   "task": "seesaw",
+   "model": "claude-sonnet-5-6",
+   "condition": "B",
+   "hash": "621ff1e9995c4e48",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The stone lands on the raised end and clearly launches the cube with a static camera; only minor flaws such as the quick, somewhat abrupt launch and slight contact and shadow oddities.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 1,
+   "modelId": "claude-sonnet-5-6",
+   "allows": false
+  },
+  {
+   "task": "seesaw",
+   "model": "claude-sonnet-5-6",
+   "condition": "C",
+   "hash": "621ff1e9995c4e48",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The stone lands on the raised end and clearly launches the cube with a static camera; only minor flaws such as the quick, somewhat abrupt launch and slight contact and shadow oddities.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 1,
+   "modelId": "claude-sonnet-5-6",
+   "allows": false
+  },
+  {
+   "task": "seesaw",
+   "model": "claude-opus-5-6",
+   "condition": "A",
+   "hash": "cdc06420026ccd80",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 6,
+     "note": "The stone lands and launches the cube, but the cube flies out of frame for much of the clip and ends out of view, and the plank appears to lift off its pivot briefly.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 2,
+   "warnings": 1,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "seesaw",
+   "model": "claude-opus-5-6",
+   "condition": "B",
+   "hash": "cdc06420026ccd80",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 6,
+     "note": "The stone lands and launches the cube, but the cube flies out of frame for much of the clip and ends out of view, and the plank appears to lift off its pivot briefly.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 2,
+   "warnings": 1,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "seesaw",
+   "model": "claude-opus-5-6",
+   "condition": "C",
+   "hash": "cb7696c6439819ab",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The stone drops onto the raised end and launches the cube in a clear arc with a static camera, though the plank later seems slightly detached from the stone and pivot as it settles.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "train",
+   "model": "claude-haiku-5-5",
+   "condition": "A",
+   "hash": "bae2fab5247e40b7",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": false,
+     "camera": false,
+     "looks_right": false,
+     "score": 2,
+     "note": "The train (red with dark block) barely moves relative to the frame, leaves the picture by frame 5 and never reaches the wall, so no crash happens and the camera drifts to the intact block wall instead of following the train.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 1,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": false
+  },
+  {
+   "task": "train",
+   "model": "claude-haiku-5-5",
+   "condition": "B",
+   "hash": "a84007efa5c91373",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": false,
+     "looks_right": false,
+     "score": 5,
+     "note": "The wall approaches and scatters, but the train is a plain red block with a dark cab that looks static, the wall seems to move into it, and blocks overlap the train, leaving the camera travelling alongside it unconvincing.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 2,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": false
+  },
+  {
+   "task": "train",
+   "model": "claude-haiku-5-5",
+   "condition": "C",
+   "hash": "68753e9487ef1a73",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": false,
+     "looks_right": false,
+     "score": 5,
+     "note": "The crash reads clearly, but the train is just two boxes with no wheels, and after impact the camera stops keeping pace, leaving the train largely hidden behind blocks near the right edge.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": false
+  },
+  {
+   "task": "train",
+   "model": "claude-sonnet-5-6",
+   "condition": "A",
+   "hash": "830b1403a5a959a0",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 4,
+     "note": "The train travels with the camera following and a block wall comes into view ahead, but the train never reaches or crashes through it, so the key event is missing.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "train",
+   "model": "claude-sonnet-5-6",
+   "condition": "B",
+   "hash": "3566f5ba51593b4c",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 4,
+     "note": "The train drives along the track with the camera following, but it never reaches or crashes through the block wall, so the key event is missing.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 2,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "train",
+   "model": "claude-sonnet-5-6",
+   "condition": "C",
+   "hash": "830b1403a5a959a0",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 4,
+     "note": "The train travels with the camera following and a block wall comes into view ahead, but the train never reaches or crashes through it, so the key event is missing.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "train",
+   "model": "claude-opus-5-6",
+   "condition": "A",
+   "hash": "271e87da55191dde",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": false,
+     "camera": false,
+     "looks_right": false,
+     "score": 4,
+     "note": "The train reaches and hits the wall, but the camera stops keeping pace, so the train leaves the picture and the last four frames show only empty track and scenery.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 1,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "train",
+   "model": "claude-opus-5-6",
+   "condition": "B",
+   "hash": "271e87da55191dde",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": false,
+     "camera": false,
+     "looks_right": false,
+     "score": 4,
+     "note": "The train reaches and hits the wall, but the camera stops keeping pace, so the train leaves the picture and the last four frames show only empty track and scenery.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 1,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "train",
+   "model": "claude-opus-5-6",
+   "condition": "C",
+   "hash": "1db00ac1737f8bb8",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 7,
+     "note": "The train crashes through the block wall with the camera alongside, but some blocks overlap the train and a few stay stacked against the engine's front afterwards as if stuck.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "pendulum",
+   "model": "claude-haiku-5-5",
+   "condition": "A",
+   "hash": "f5b7c58b78482886",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 3,
+     "note": "The pendulum swings and the camera orbits, but the can is never knocked off the pedestal and stays upright even as the ball passes over or through it.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "pendulum",
+   "model": "claude-haiku-5-5",
+   "condition": "B",
+   "hash": "89fac6cb1e7d29de",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The pendulum knocks the can off the pedestal while the camera orbits, but the can lands neatly upright and is partly cut off at the frame's bottom edge in the last frames.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 3,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "pendulum",
+   "model": "claude-haiku-5-5",
+   "condition": "C",
+   "hash": "f5b7c58b78482886",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 3,
+     "note": "The pendulum swings and the camera orbits, but the can is never knocked off the pedestal and stays upright even as the ball passes over or through it.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "pendulum",
+   "model": "claude-sonnet-5-6",
+   "condition": "A",
+   "hash": "259142e405ac8333",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The pendulum knocks the can off the pedestal and the camera orbits as asked, though the can is small and flies surprisingly far.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "pendulum",
+   "model": "claude-sonnet-5-6",
+   "condition": "B",
+   "hash": "259142e405ac8333",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The pendulum knocks the can off the pedestal and the camera orbits as asked, though the can is small and flies surprisingly far.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "pendulum",
+   "model": "claude-sonnet-5-6",
+   "condition": "C",
+   "hash": "259142e405ac8333",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The pendulum knocks the can off the pedestal and the camera orbits as asked, though the can is small and flies surprisingly far.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "pendulum",
+   "model": "claude-opus-5-6",
+   "condition": "A",
+   "hash": "53981dc120df8f21",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The ball knocks the can off the pedestal and the camera orbits about a quarter turn, though the can's fall is barely shown between frames and the pendulum later passes very close to the pedestal top.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "pendulum",
+   "model": "claude-opus-5-6",
+   "condition": "B",
+   "hash": "53981dc120df8f21",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The ball knocks the can off the pedestal and the camera orbits about a quarter turn, though the can's fall is barely shown between frames and the pendulum later passes very close to the pedestal top.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "pendulum",
+   "model": "claude-opus-5-6",
+   "condition": "C",
+   "hash": "53981dc120df8f21",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The ball knocks the can off the pedestal and the camera orbits about a quarter turn, though the can's fall is barely shown between frames and the pendulum later passes very close to the pedestal top.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "submarine",
+   "model": "claude-haiku-5-5",
+   "condition": "A",
+   "hash": "b0f3aed1c15fabb8",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The submarine glides out from behind the rock and the camera holds then pans after it, though the pan is modest and the sub ends only slightly right of centre with the rock still partly in frame.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "submarine",
+   "model": "claude-haiku-5-5",
+   "condition": "B",
+   "hash": "676ca24179d1ed0c",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The submarine emerges from behind the rock and the camera holds, then pans to follow it; the rock's detached-looking shadow and the small size of the submarine are minor flaws.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 3,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "submarine",
+   "model": "claude-haiku-5-5",
+   "condition": "C",
+   "hash": "b0f3aed1c15fabb8",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The submarine glides out from behind the rock and the camera holds then pans after it, though the pan is modest and the sub ends only slightly right of centre with the rock still partly in frame.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "submarine",
+   "model": "claude-sonnet-5-6",
+   "condition": "A",
+   "hash": "54de489b4b8af300",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The submarine emerges from behind the rock and the camera holds then pans to follow it, though the opening wait is long and the sub drifts away and gets fairly small by the end.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "submarine",
+   "model": "claude-sonnet-5-6",
+   "condition": "B",
+   "hash": "54de489b4b8af300",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The submarine emerges from behind the rock and the camera holds then pans to follow it, though the opening wait is long and the sub drifts away and gets fairly small by the end.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "submarine",
+   "model": "claude-sonnet-5-6",
+   "condition": "C",
+   "hash": "54de489b4b8af300",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The submarine emerges from behind the rock and the camera holds then pans to follow it, though the opening wait is long and the sub drifts away and gets fairly small by the end.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "submarine",
+   "model": "claude-opus-5-6",
+   "condition": "A",
+   "hash": "89013031fc04bc9b",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 9,
+     "note": "The camera holds on the rock while the submarine is hidden, then the sub emerges and the camera pans to follow it cleanly, with only minor room for improvement in framing and staging.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "submarine",
+   "model": "claude-opus-5-6",
+   "condition": "B",
+   "hash": "f43df3cd942b1132",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The camera holds on the rock, the submarine emerges from behind it, and the pan follows it clearly, though the sub stays fairly small and drifts right of centre by the end.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 2,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "submarine",
+   "model": "claude-opus-5-6",
+   "condition": "C",
+   "hash": "89013031fc04bc9b",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 9,
+     "note": "The camera holds on the rock while the submarine is hidden, then the sub emerges and the camera pans to follow it cleanly, with only minor room for improvement in framing and staging.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "cargo",
+   "model": "claude-haiku-5-5",
+   "condition": "A",
+   "hash": "61379a2397ab48ee",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 3,
+     "note": "The truck never drives away, the crate drops detached from the hook instead of being lowered by it, and the truck shows no clear wheels.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "cargo",
+   "model": "claude-haiku-5-5",
+   "condition": "B",
+   "hash": "136505181635f82c",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 4,
+     "note": "The crate is lowered onto the truck and the camera descends, but the truck never visibly drives away; it also has no visible wheels.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 3,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "cargo",
+   "model": "claude-haiku-5-5",
+   "condition": "C",
+   "hash": "61379a2397ab48ee",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": true,
+     "looks_right": false,
+     "score": 3,
+     "note": "The truck never drives away, the crate drops detached from the hook instead of being lowered by it, and the truck shows no clear wheels.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "cargo",
+   "model": "claude-sonnet-5-6",
+   "condition": "A",
+   "hash": "6f6e63565882fa6b",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The crate is lowered onto the truck, which drives away as the camera descends to eye level; minor flaws are the crane and hook being cut off at the top of the frame and the truck overlapping the crane in depth.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "cargo",
+   "model": "claude-sonnet-5-6",
+   "condition": "B",
+   "hash": "6f6e63565882fa6b",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The crate is lowered onto the truck, which drives away as the camera descends to eye level; minor flaws are the crane and hook being cut off at the top of the frame and the truck overlapping the crane in depth.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "cargo",
+   "model": "claude-sonnet-5-6",
+   "condition": "C",
+   "hash": "6f6e63565882fa6b",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The crate is lowered onto the truck, which drives away as the camera descends to eye level; minor flaws are the crane and hook being cut off at the top of the frame and the truck overlapping the crane in depth.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "cargo",
+   "model": "claude-opus-5-6",
+   "condition": "A",
+   "hash": "d660dc3858b1f9ad",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The crate is lowered onto the truck, which drives away as the camera descends to eye level; minor flaws are that the gantry posts crowd the framing and the truck ends up small in the distance.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "cargo",
+   "model": "claude-opus-5-6",
+   "condition": "B",
+   "hash": "d660dc3858b1f9ad",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The crate is lowered onto the truck, which drives away as the camera descends to eye level; minor flaws are that the gantry posts crowd the framing and the truck ends up small in the distance.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "cargo",
+   "model": "claude-opus-5-6",
+   "condition": "C",
+   "hash": "d660dc3858b1f9ad",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 8,
+     "note": "The crate is lowered onto the truck, which drives away as the camera descends to eye level; minor flaws are that the gantry posts crowd the framing and the truck ends up small in the distance.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": true
+  },
+  {
+   "task": "apple",
+   "model": "claude-haiku-5-5",
+   "condition": "A",
+   "hash": "ab8d1eb9e1e8e6e9",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 6,
+     "note": "The apple falls from the branch and travels right to a stop with a fixed camera, but no visible bounce shows in the sampled frames, and the apple is very small.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "apple",
+   "model": "claude-haiku-5-5",
+   "condition": "B",
+   "hash": "af87485f297fa957",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 6,
+     "note": "The apple falls, lands and rolls to a stop with a fixed camera, but the bounce is barely perceptible, the apple is tiny and the tree is just a bare post and stick.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 3,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "apple",
+   "model": "claude-haiku-5-5",
+   "condition": "C",
+   "hash": "ab8d1eb9e1e8e6e9",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": false,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 6,
+     "note": "The apple falls from the branch and travels right to a stop with a fixed camera, but no visible bounce shows in the sampled frames, and the apple is very small.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-haiku-5-5",
+   "allows": true
+  },
+  {
+   "task": "apple",
+   "model": "claude-sonnet-5-6",
+   "condition": "A",
+   "hash": "e795bec2bde87d18",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The apple falls from the branch, moves along the grass and comes to rest with a fixed camera, but the bounce is barely evident in the sampled frames and the apple starts slightly detached below the branch.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "apple",
+   "model": "claude-sonnet-5-6",
+   "condition": "B",
+   "hash": "076e0a528d204620",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The apple falls, appears to make a small bounce, rolls a short way and stops in front of a fixed camera, though the bounce is subtle and the apple is small.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 2,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "apple",
+   "model": "claude-sonnet-5-6",
+   "condition": "C",
+   "hash": "e795bec2bde87d18",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The apple falls from the branch, moves along the grass and comes to rest with a fixed camera, but the bounce is barely evident in the sampled frames and the apple starts slightly detached below the branch.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-sonnet-5-6",
+   "allows": true
+  },
+  {
+   "task": "apple",
+   "model": "claude-opus-5-6",
+   "condition": "A",
+   "hash": "e3f5e17df407d140",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The apple falls, lands and comes to rest under a fixed camera, but the bounce is barely evident in the sampled frames and the roll is very short.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "apple",
+   "model": "claude-opus-5-6",
+   "condition": "B",
+   "hash": "e3f5e17df407d140",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The apple falls, lands and comes to rest under a fixed camera, but the bounce is barely evident in the sampled frames and the roll is very short.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 1,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  },
+  {
+   "task": "apple",
+   "model": "claude-opus-5-6",
+   "condition": "C",
+   "hash": "e3f5e17df407d140",
+   "crashed": false,
+   "verdicts": {
+    "claude-sonnet-5-6": {
+     "event": true,
+     "visible": true,
+     "camera": true,
+     "looks_right": true,
+     "score": 7,
+     "note": "The apple falls, lands and comes to rest under a fixed camera, but the bounce is barely evident in the sampled frames and the roll is very short.",
+     "modelId": "claude-sonnet-5-6"
+    }
+   },
+   "rounds": 0,
+   "errors": 0,
+   "warnings": 0,
+   "modelId": "claude-opus-5-6",
+   "allows": false
+  }
+ ]
+}

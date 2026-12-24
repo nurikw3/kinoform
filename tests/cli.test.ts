@@ -166,9 +166,9 @@ describe('cli/mcp.ts', () => {
     return { isError: result.isError === true, text: first!.text };
   }
 
-  test('exposes three tools and lists built-in scenes', async () => {
+  test('exposes its tools and lists built-in scenes', async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((tool) => tool.name).sort()).toEqual(['lint_scene', 'list_scenes', 'storyboard']);
+    expect(tools.map((tool) => tool.name).sort()).toEqual(['fix_camera', 'lint_page', 'lint_scene', 'list_scenes', 'storyboard']);
     const listed = JSON.parse((await call('list_scenes')).text);
     expect(listed.map((scene: { id: string }) => scene.id)).toContain('domino-broken');
   });

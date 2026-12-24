@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0; }</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { stage, mesh } from './common.js';
+const { renderer, scene, camera } = stage();
+scene.add(mesh('rock', new THREE.BoxGeometry(1, 1, 1)).translateY(0.5));
+renderer.setAnimationLoop(() => renderer.render(scene, camera));
+</script>

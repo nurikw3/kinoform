@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0; }</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { stage } from './common.js';
+const { renderer, scene, camera } = stage();
+const geometry = new THREE.CylinderGeometry(0.2, 0.2, 2, 12, 8);
+geometry.translate(0, 1, 0);
+const count = geometry.attributes.position.count;
+const indices = [], weights = [];
+for (let i = 0; i < count; i++) {
+  const upper = geometry.attributes.position.getY(i) > 1 ? 1 : 0;
+  indices.push(upper, 0, 0, 0);
+  weights.push(1, 0, 0, 0);
+}
+geometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(indices, 4));
+geometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(weights, 4));
+const worm = new THREE.SkinnedMesh(geometry, new THREE.MeshStandardMaterial({ color: 0xaa8844 }));
+worm.name = 'worm';
+const root = new THREE.Bone(), tip = new THREE.Bone();
+tip.position.y = 1;
+root.add(tip);
+worm.add(root);
+worm.bind(new THREE.Skeleton([root, tip]));
+scene.add(worm);
+renderer.setAnimationLoop((time) => {
+  tip.rotation.z = Math.sin(time / 400);
+  root.position.x = Math.sin(time / 1500);
+  renderer.render(scene, camera);
+});
+</script>

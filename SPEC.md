@@ -17,7 +17,11 @@ SceneDefinition --bake()--> BakedScene --lint()--> LintReport
 | `src/scenes/` | Built-in scenes and their registry |
 | `src/ui/`, `index.html` | Before/after player |
 | `src/storyboard/`, `storyboard.html` | Contact sheet page used by the CLI |
-| `cli/` | `lint`, `storyboard` and the MCP server |
+| `src/camera/` | Computes a camera path that keeps the subjects in the shot, and the code for it |
+| `src/page/` | Records an ordinary Three.js page in Chrome and rebuilds it as a `BakedScene` |
+| `cli/` | `lint`, `fix`, `page`, `storyboard` and the MCP server |
+| `skills/`, `.claude-plugin/` | The Claude Code plugin |
+| `bench/` | The comparison of models with and without Kinoform |
 
 `src/core`, `src/lint` and `src/scenes` never touch the DOM.
 
@@ -47,7 +51,7 @@ Every change to a rule runs against them, and the number of false positives must
 
 ## Out of scope
 
-Own language, own renderer, scene editor, video export, photo to scene, model leaderboards.
+Own language, own renderer or 3D engine, scene editor, video export, exact reconstruction from photos.
 
 ## Conventions
 

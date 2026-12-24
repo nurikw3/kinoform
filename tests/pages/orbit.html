@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0; }</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { stage, mesh } from './common.js';
+const { renderer, scene, camera } = stage();
+const statue = new THREE.Group();
+statue.name = 'statue';
+const body = mesh('body', new THREE.CylinderGeometry(0.4, 0.6, 2, 24));
+body.position.y = 1;
+const head = mesh('head', new THREE.SphereGeometry(0.4, 24, 16));
+head.position.y = 2.4;
+statue.add(body, head);
+scene.add(statue);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1, 0);
+controls.autoRotate = true;
+controls.enableDamping = true;
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>

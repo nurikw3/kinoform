@@ -83,6 +83,8 @@
 .mark:hover { filter: brightness(0.95); }
 .mark.is-active { background: var(--error); color: var(--paper-light); }
 .mark--warning.is-active { background: var(--warning-wash); border-color: var(--ink); color: var(--ink); }
+.mark--fixed, .mark--fixed.is-active { border: 1px solid var(--clean); background: var(--paper-light); color: var(--clean); line-height: calc(1.5rem - 2px); }
+.mark--fixed.is-active { background: var(--paper); }
 .mark[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--ink); }
 .mark:focus-visible { outline-offset: 0; z-index: 1; }
 

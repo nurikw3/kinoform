@@ -29,6 +29,8 @@
     "coverage": "vitest run --coverage",
     "lint:scene": "node cli/lint.ts",
     "storyboard": "node cli/storyboard.ts",
+    "fix:camera": "node cli/fix.ts",
+    "lint:page": "node cli/page.ts",
     "mcp": "node cli/mcp.ts"
   },
   "dependencies": {

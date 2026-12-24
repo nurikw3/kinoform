@@ -108,3 +108,24 @@ export interface LintOptions {
   /** Check every Nth frame. Default 3. The last frame is always checked. */
   frameStep?: number;
 }
+
+/** One moment of a repaired camera path. */
+export interface CameraKey {
+  /** Seconds. */
+  time: number;
+  position: Vector3Tuple;
+  /** World point the camera looks at. */
+  target: Vector3Tuple;
+  /** Vertical, degrees. */
+  fov: number;
+}
+
+/** A camera path computed from where the subjects really are. */
+export interface CameraFix {
+  keys: readonly CameraKey[];
+  /** Ready to paste at the end of `build`: one onFrame call that overrides the camera. */
+  code: string;
+  before: LintReport;
+  /** The report of the same scene with the new path. */
+  after: LintReport;
+}

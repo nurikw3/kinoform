@@ -1,0 +1,12 @@
+{
+  "name": "kinoform",
+  "description": "Checks AI-written Three.js animations",
+  "owner": { "name": "nurikw3" },
+  "plugins": [
+    {
+      "name": "kinoform",
+      "source": "./",
+      "description": "Checks AI-written Three.js animations over time: what went wrong, when, and how to fix it"
+    }
+  ]
+}

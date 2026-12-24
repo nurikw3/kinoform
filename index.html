@@ -21,7 +21,7 @@
           <h1 class="wordmark">Kinoform</h1>
           <a class="repo" href="https://github.com/nurikw3/kinoform">Source on GitHub</a>
         </div>
-        <p class="lead">An AI wrote this scene without seeing it. Kinoform found what went wrong, and another AI fixed it from the report alone.</p>
+        <p class="lead">Kinoform finds mistakes in 3D animation that an AI wrote without seeing it. Press “Fix the camera” to repair the first scene right here.</p>
       </div>
       <figure class="brief">
         <figcaption>What the AI was asked for</figcaption>
@@ -35,23 +35,33 @@
       <section class="stages" aria-label="Scene before and after the fix">
         <figure class="shot" id="before">
           <figcaption>
-            <p class="side"><span>Before</span><span class="verdict"></span></p>
+            <p class="side"><span id="before-side">Before</span><span class="verdict"></span></p>
             <h2></h2>
           </figcaption>
           <div class="stage">
             <button type="button" class="reset" hidden>Back to scene camera</button>
             <p class="lost">The browser turned WebGL off. Reload the page.</p>
+          </div>
+          <div class="fix-panel is-off" id="fix-panel">
+            <div class="fix-actions">
+              <button type="button" class="action is-primary" id="fix">Fix the camera</button>
+              <button type="button" class="action" id="copy" hidden>Copy code</button>
+            </div>
+            <p class="fix-note" id="fix-note" aria-live="polite" aria-atomic="true"></p>
+            <p class="visually-hidden" id="copy-status" role="status"></p>
+            <textarea class="fix-code" id="code" rows="6" readonly aria-label="Camera code" hidden></textarea>
           </div>
         </figure>
         <figure class="shot" id="after">
           <figcaption>
-            <p class="side"><span>After</span><span class="verdict"></span></p>
+            <p class="side"><span>After, rewritten by another AI</span><span class="verdict"></span></p>
             <h2></h2>
           </figcaption>
           <div class="stage">
             <button type="button" class="reset" hidden>Back to scene camera</button>
             <p class="lost">The browser turned WebGL off. Reload the page.</p>
           </div>
+          <p class="shot-note">Another AI rewrote the scene from Kinoform’s report.</p>
         </figure>
       </section>
 

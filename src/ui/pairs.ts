@@ -37,3 +37,13 @@ export function pairFromSearch(search: string, pairs: readonly Pair[] = PAIRS): 
   const id = new URLSearchParams(search).get('scene');
   return pairs.find((pair) => pair.id === id) ?? pairs[0]!;
 }
+
+export const wantsFixed = (search: string) => new URLSearchParams(search).get('camera') === 'fixed';
+
+/** The same address with the computed camera switched on or off. */
+export function addressOf(search: string, fixed: boolean): string {
+  const params = new URLSearchParams(search);
+  if (fixed) params.set('camera', 'fixed');
+  else params.delete('camera');
+  return `?${params}`;
+}

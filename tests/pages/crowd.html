@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0; }</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { stage } from './common.js';
+const { renderer, scene, camera } = stage();
+const swarm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.15, 16, 12), new THREE.MeshStandardMaterial(), 2000);
+swarm.name = 'crowd';
+scene.add(swarm);
+const at = new THREE.Matrix4();
+renderer.setAnimationLoop((time) => {
+  for (let i = 0; i < swarm.count; i++) {
+    const angle = i / swarm.count * Math.PI * 2 + time / 2000;
+    swarm.setMatrixAt(i, at.makeTranslation(Math.cos(angle) * 2, 0.15 + Math.random() * 0.01, Math.sin(angle) * 2));
+  }
+  swarm.instanceMatrix.needsUpdate = true;
+  renderer.render(scene, camera);
+});
+</script>

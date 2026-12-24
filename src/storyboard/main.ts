@@ -2,12 +2,14 @@ import { bake } from '../core/bake.ts';
 import type { SceneDefinition } from '../core/types.ts';
 import { scenes } from '../scenes/index.ts';
 import { createRenderer } from '../ui/renderer.ts';
-import type { SheetInput } from './input.ts';
+import { drawComparison } from './compare.ts';
+import { element } from './element.ts';
+import type { SheetInput, SheetResult } from './input.ts';
 
 declare global {
   interface Window {
     sheetInput: SheetInput;
-    sheetResult?: { error: string | null };
+    sheetResult?: SheetResult;
   }
 }
 
@@ -20,15 +22,9 @@ async function definitionOf(source: SheetInput['source']): Promise<SceneDefiniti
   return exports[source.exportName]!;
 }
 
-function element(tag: string, className: string, text = ''): HTMLElement {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = text;
-  return node;
-}
-
-async function draw({ source, title, frames }: SheetInput): Promise<void> {
+async function draw({ source, title, frames, photo }: SheetInput): Promise<SheetResult> {
   const baked = await bake(await definitionOf(source));
+  if (photo) return { error: null, comparison: await drawComparison(baked, photo, title) };
   const width = CELL_WIDTH;
   const height = Math.round(CELL_WIDTH / baked.definition.aspect);
   // One WebGL context for all cells: browsers limit how many can live at once.
@@ -53,9 +49,10 @@ async function draw({ source, title, frames }: SheetInput): Promise<void> {
   }
   renderer.dispose();
   document.getElementById('sheet')!.append(element('h1', '', title), grid);
+  return { error: null };
 }
 
 draw(window.sheetInput).then(
-  () => void (window.sheetResult = { error: null }),
+  (result) => void (window.sheetResult = result),
   (error: unknown) => void (window.sheetResult = { error: error instanceof Error ? error.message : String(error) }),
 );

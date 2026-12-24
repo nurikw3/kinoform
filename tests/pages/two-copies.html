@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0; }</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import '/node_modules/three/build/three.core.js?second';
+import { stage, mesh } from './common.js';
+const { renderer, scene, camera } = stage();
+const ball = mesh('ball', new THREE.SphereGeometry(0.5, 32, 16));
+scene.add(ball);
+renderer.setAnimationLoop((time) => {
+  ball.position.set(Math.sin(time / 1000), 0.5, 0);
+  renderer.render(scene, camera);
+});
+</script>

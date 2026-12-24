@@ -13,7 +13,7 @@ export const seconds = (value: number) => value.toFixed(2);
 
 export const span = ({ start, end }: LintIssue) => `${seconds(start)}–${seconds(end)} s`;
 
-const counted = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
+export const counted = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
 /** An issue may name any number of objects, including none. */
 export function subject({ objects, rule }: LintIssue): string {

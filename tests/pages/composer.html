@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0; }</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { stage, mesh } from './common.js';
+const { renderer, scene, camera } = stage();
+renderer.shadowMap.enabled = true;
+const crate = mesh('crate', new THREE.BoxGeometry(1, 1, 1));
+crate.position.y = 0.5;
+crate.castShadow = true;
+scene.add(crate);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.2, 0.9));
+composer.addPass(new OutputPass());
+renderer.setAnimationLoop((time) => {
+  crate.rotation.y = time / 1000;
+  crate.position.x = Math.sin(time / 1000);
+  composer.render();
+});
+</script>

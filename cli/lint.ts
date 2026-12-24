@@ -1,20 +1,9 @@
 import { parseArgs } from 'node:util';
-import type { LintIssue, LintReport } from '../src/core/types.ts';
 import { happened } from './happened.ts';
+import { format } from './report.ts';
 import { inspectScene, noteOn, runCli, SceneError } from './scene.ts';
 
 const USAGE = 'usage: node cli/lint.ts <scene id or path to .ts> [--json [--compact]]';
-
-function block({ severity, rule, start, end, message, fix }: LintIssue): string {
-  return `${severity.toUpperCase()} ${rule} ${start.toFixed(2)}–${end.toFixed(2)} s\n  ${message}\n  fix: ${fix}\n`;
-}
-
-function format({ sceneId, ok, issues }: LintReport, story: readonly string[], note?: string): string {
-  const errors = issues.filter((issue) => issue.severity === 'error').length;
-  const summary = `${sceneId}: ${ok ? 'OK' : 'FAILED'}. Errors: ${errors}, warnings: ${issues.length - errors}\n`;
-  const told = story.length ? `What happened:\n${story.map((line) => `  ${line}\n`).join('')}` : '';
-  return issues.map(block).join('') + summary + (note ? `${note}\n` : '') + told;
-}
 
 await runCli(async () => {
   const { values, positionals } = parseArgs({

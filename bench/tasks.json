@@ -1,0 +1,12 @@
+[
+  { "id": "sled", "camera": "chase", "request": "A sled slides down a snowy slope and ploughs into a snowman, knocking it apart. The camera follows behind the sled." },
+  { "id": "gift", "camera": "orbit", "request": "A gift box opens: the lid flies off and a ball pops out. The camera circles around the box." },
+  { "id": "statue", "camera": "reveal", "request": "A curtain drops to the floor and uncovers a golden statue. The camera starts close and pulls back to reveal the whole stage." },
+  { "id": "flag", "camera": "crane", "request": "A flag is raised up a pole. The camera starts low and rises with the flag." },
+  { "id": "seesaw", "camera": "static", "request": "A heavy stone drops onto one end of a seesaw and launches a small cube into the air. The camera stays still." },
+  { "id": "train", "camera": "chase", "request": "A toy train drives along a straight track and crashes through a wall of blocks. The camera travels alongside the train." },
+  { "id": "pendulum", "camera": "orbit", "request": "A pendulum swings and knocks a tin can off a pedestal. The camera slowly orbits a quarter turn around the pedestal." },
+  { "id": "submarine", "camera": "reveal", "request": "A yellow submarine glides out from behind a large rock. The camera holds on the rock, then pans to follow the submarine." },
+  { "id": "cargo", "camera": "crane", "request": "A hook lowers a crate onto the back of a truck, and the truck drives away. The camera starts high above and comes down to eye level." },
+  { "id": "apple", "camera": "static", "request": "An apple falls from a tree branch, bounces on the grass and rolls to a stop. A fixed camera watches." }
+]

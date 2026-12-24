@@ -1,5 +1,6 @@
 import { fork } from 'node:child_process';
 import { existsSync, realpathSync, statSync } from 'node:fs';
+import { stat } from 'node:fs/promises';
 import { registerHooks } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -25,6 +26,12 @@ export interface InspectedScene {
   source: SceneSource;
   baked: BakedScene;
   report: LintReport;
+}
+
+/** Also true for links and for names that differ only in case on a disk that ignores it. */
+export async function isSameFile(a: string, b: string): Promise<boolean> {
+  const [x, y] = await Promise.all([a, b].map((path) => stat(path).catch(() => null)));
+  return Boolean(x && y && x.dev === y.dev && x.ino === y.ino);
 }
 
 export function messageOf(error: unknown): string {

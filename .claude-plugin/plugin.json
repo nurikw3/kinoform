@@ -1,0 +1,16 @@
+{
+  "name": "kinoform",
+  "version": "0.1.0",
+  "description": "Checks AI-written Three.js animations over time: what went wrong, when, and how to fix it",
+  "author": { "name": "nurikw3" },
+  "homepage": "https://github.com/nurikw3/kinoform",
+  "repository": "https://github.com/nurikw3/kinoform",
+  "license": "MIT",
+  "keywords": ["threejs", "3d", "animation", "linter", "rapier"],
+  "mcpServers": {
+    "kinoform": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/mcp-launcher.mjs"]
+    }
+  }
+}

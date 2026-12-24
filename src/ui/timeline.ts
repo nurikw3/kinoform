@@ -10,6 +10,8 @@ interface Options {
   fps: number;
   lastFrame: number;
   issues: readonly LintIssue[];
+  /** Those among the issues that no longer happen. */
+  fixed?: ReadonlySet<LintIssue>;
   isActive(issue: LintIssue, time: number): boolean;
   onScrub(frame: number): void;
   onPick(issue: LintIssue): void;
@@ -71,16 +73,18 @@ export function createTimeline(host: HTMLElement, options: Options): Timeline {
     for (const lane of lanes(found)) {
       const line = element('div', 'lane');
       for (const issue of lane) {
-        const mark = element('button', `mark mark--${issue.severity}`);
+        const isFixed = options.fixed?.has(issue) ?? false;
+        const mark = element('button', `mark mark--${isFixed ? 'fixed' : issue.severity}`);
         mark.type = 'button';
         // One-frame issues still cover their frame, and the last one must stay inside the track.
         const width = Math.min(issue.end - issue.start + 1 / fps, duration);
         mark.style.left = percent(Math.min(issue.start, duration - width));
         mark.style.width = percent(width);
         // A truncated stub reads as noise, short spans stay blank.
-        if (width >= duration * MIN_LABELLED) mark.textContent = subject(issue);
-        mark.title = `${issue.message} (${span(issue)})`;
-        mark.setAttribute('aria-label', `${RULE_LABELS[rule]} ${issue.severity}, ${span(issue)}: ${issue.message}`);
+        if (width >= duration * MIN_LABELLED) mark.textContent = isFixed ? `✓ ${subject(issue)}` : subject(issue);
+        const kind = isFixed ? `${issue.severity}, fixed` : issue.severity;
+        mark.title = `${isFixed ? 'Fixed: ' : ''}${issue.message} (${span(issue)})`;
+        mark.setAttribute('aria-label', `${RULE_LABELS[rule]} ${kind}, ${span(issue)}: ${issue.message}`);
         mark.addEventListener('click', () => options.onPick(issue));
         marks.set(issue, mark);
         line.append(mark);
