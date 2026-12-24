@@ -3,7 +3,8 @@
  * node bench/run.ts judge    [--only ...] [--gemini] [--retest]
  * node bench/run.ts report   [--only ...] [--gemini]
  * node bench/run.ts all      [--only ...] [--gemini]     the three in turn
- * Claude models only unless --gemini. Everything is cached in BENCH_DIR, so a stopped run goes on
+ * --models a,b picks the models by id and leaves the Claude judge alone.
+ * Claude models only unless --gemini or --models. Everything is cached in BENCH_DIR, so a stopped run goes on
  * where it was, and adding --gemini later asks nothing of Claude again.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
@@ -25,7 +26,7 @@ export const judgesFor = (gemini: boolean): string[] => [CLAUDE_JUDGE, ...(gemin
 /** Reported cost in USD. Writing stops earlier than judging, so that what was written gets judged. */
 const WRITE_CAP = 18;
 const JUDGE_CAP = 19.8;
-const GEMINI_FLOOR = 20;
+const GEMINI_FLOOR = Number(process.env.BENCH_GEMINI_FLOOR ?? 20);
 
 export const tasks = JSON.parse(readFileSync(join(BENCH, 'tasks.json'), 'utf8')) as Task[];
 const api = readFileSync(join(ENGINE, 'docs', 'scene-api.md'), 'utf8');
@@ -180,15 +181,18 @@ async function judge(chosen: Task[], models: string[], judges: string[], pass: '
 if (import.meta.main) {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { only: { type: 'string' }, gemini: { type: 'boolean', default: false }, retest: { type: 'boolean' } },
+    options: { only: { type: 'string' }, models: { type: 'string' }, gemini: { type: 'boolean', default: false }, retest: { type: 'boolean' } },
   });
   const only = values.only?.split(',');
   const chosen = tasks.filter((t) => !only || only.includes(t.id));
-  const models = modelsFor(values.gemini);
+  const known = modelsFor(true);
+  const models = values.models?.split(',') ?? modelsFor(values.gemini);
+  const unknown = models.filter((m) => !known.includes(m));
+  if (unknown.length) throw new Error(`unknown model: ${unknown.join(', ')}. Known: ${known.join(', ')}`);
   const judges = judgesFor(values.gemini);
   const command = positionals[0];
   if (!['generate', 'judge', 'report', 'all'].includes(command ?? '')) {
-    console.log('usage: node bench/run.ts generate|judge|report|all [--only id,id] [--gemini] [--retest]');
+    console.log('usage: node bench/run.ts generate|judge|report|all [--only id,id] [--models id,id] [--gemini] [--retest]');
   } else {
     if (command === 'generate' || command === 'all') await generate(chosen, models);
     if (command === 'judge' || command === 'all') await judge(chosen, models, judges, values.retest ? 'retest' : '');

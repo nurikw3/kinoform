@@ -33,7 +33,7 @@ Contact sheets of the pairs where C differs most from B, both ways: `results/she
 - The judge sees 12 still frames, so it can miss short glitches and judges camera motion from stills.
 - "Main object" is the judge's reading of the request; the linter uses what the model tagged.
 - B and C differ in the number of rounds, since each stops by its own rule.
-- Gemini: only one task was answered before the quota floor; it is in no table.
+- Gemini: only a few tasks are answered so far, because of the weekly quota; they are in no table.
 
 ## Rerun
 
@@ -47,14 +47,15 @@ node bench/run.ts all --gemini          # later: adds three Gemini models and a 
 node bench/run.ts report                # rebuild bench/results from the cache
 ```
 
-`--only gift,apple` limits the tasks. An incomplete run writes to `partial-results` in `BENCH_DIR` and
+`--only gift,apple` limits the tasks. `--models gemini-4-neon-high` picks models by id
+and keeps the Claude judge. An incomplete run writes to `partial-results` in `BENCH_DIR` and
 leaves the published results alone. `BENCH_ENGINE` points at another checkout of Kinoform to pin the
 linter and the API text; the published run used a copy frozen on the day. Reports are cached, so use a
 new `BENCH_DIR` for another engine. `BENCH_HEAVY` is an optional
 wrapper command for linting and rendering. After `--gemini`, `report` needs `--gemini` too.
 
 A run stops at 18 USD of reported cost for writing and 19.8 for judging, at a Claude session limit, and
-when the Gemini weekly quota is down to 20%. Run it again to go on.
+when the Gemini weekly quota is down to 20% (`BENCH_GEMINI_FLOOR` changes that). Run it again to go on.
 
 ## Safety
 
