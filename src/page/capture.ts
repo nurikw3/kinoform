@@ -11,8 +11,8 @@ const LOCAL = 'http://page.localhost';
 const VIEWPORT = { width: 1280, height: 720 };
 const LOAD_MS = 20_000;
 const IDLE_MS = 8_000;
-/** Drawing without a graphics card is many times slower, so such machines can raise the limit. */
-const RECORD_MS = (Number(process.env.KINOFORM_PAGE_SECONDS) || 50) * 1000;
+/** Ends before the whole command does (80 s, or KINOFORM_TIMEOUT), so that this message is the one shown. */
+const RECORD_MS = Math.max(1, (Number(process.env.KINOFORM_TIMEOUT) || 80) - 30) * 1000;
 const MAX_SETTLE = 60;
 const SCRIPTS = ['clock.js', 'watch.js', 'record.js'];
 

@@ -25,7 +25,7 @@ async function report(name: string, ...args: string[]) {
   return { code: result.code, ...parsed, rules: parsed.issues.map((issue) => issue.rule) };
 }
 
-describe.skipIf(!hasChrome)('checking a page that knows nothing about Kinoform', { timeout: 2 * (Number(process.env.KINOFORM_PAGE_SECONDS) || 45) * 1000 }, () => {
+describe.skipIf(!hasChrome)('checking a page that knows nothing about Kinoform', { timeout: 2 * (Number(process.env.KINOFORM_TIMEOUT) || 45) * 1000 }, () => {
   test('plain three from an ES module', async () => {
     expect(await report('plain', '--subject', 'ball')).toMatchObject({ code: 0, rules: [] });
   });

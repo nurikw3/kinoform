@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { stage } from './common.js';
 const { renderer, scene, camera } = stage();
-const swarm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.15, 16, 12), new THREE.MeshStandardMaterial(), 2000);
+const swarm = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.15), new THREE.MeshStandardMaterial(), 2000);
 swarm.name = 'crowd';
 scene.add(swarm);
 const at = new THREE.Matrix4();
