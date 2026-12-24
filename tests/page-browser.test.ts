@@ -6,7 +6,7 @@ import { describe, expect, test } from 'vitest';
 const CLI = fileURLToPath(new URL('../cli/page.ts', import.meta.url));
 const pageFile = (name: string): string => fileURLToPath(new URL(`pages/${name}.html`, import.meta.url));
 
-/** CI has no Chrome. */
+/** Page checks need Chrome. */
 const hasChrome = await chromium.launch({ channel: 'chrome' }).then((browser) => browser.close().then(() => true), () => false);
 
 interface Result { code: number; stdout: string; stderr: string }
@@ -25,7 +25,7 @@ async function report(name: string, ...args: string[]) {
   return { code: result.code, ...parsed, rules: parsed.issues.map((issue) => issue.rule) };
 }
 
-describe.skipIf(!hasChrome)('checking a page that knows nothing about Kinoform', { timeout: 90_000 }, () => {
+describe.skipIf(!hasChrome)('checking a page that knows nothing about Kinoform', { timeout: 2 * (Number(process.env.KINOFORM_PAGE_SECONDS) || 45) * 1000 }, () => {
   test('plain three from an ES module', async () => {
     expect(await report('plain', '--subject', 'ball')).toMatchObject({ code: 0, rules: [] });
   });

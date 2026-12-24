@@ -5,5 +5,6 @@ export default defineConfig({
   base: './',
   server: { port: 5183, strictPort: true },
   build: { chunkSizeWarningLimit: 3000 },
-  test: { coverage: { include: ['src/lint/**', 'src/scenes/**'] } },
+  // Slow machines start a Node process and simulate physics several times slower than a laptop.
+  test: { testTimeout: 30_000, coverage: { include: ['src/lint/**', 'src/scenes/**'] } },
 });

@@ -11,7 +11,8 @@ const LOCAL = 'http://page.localhost';
 const VIEWPORT = { width: 1280, height: 720 };
 const LOAD_MS = 20_000;
 const IDLE_MS = 8_000;
-const RECORD_MS = 50_000;
+/** Drawing without a graphics card is many times slower, so such machines can raise the limit. */
+const RECORD_MS = (Number(process.env.KINOFORM_PAGE_SECONDS) || 50) * 1000;
 const MAX_SETTLE = 60;
 const SCRIPTS = ['clock.js', 'watch.js', 'record.js'];
 

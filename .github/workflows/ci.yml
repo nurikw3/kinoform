@@ -17,5 +17,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      - run: npm test -- --exclude tests/page-browser.test.ts
       - run: npm run build
+  # Chrome draws without a graphics card here, which takes the whole machine.
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KINOFORM_PAGE_SECONDS: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm test -- tests/page-browser.test.ts
