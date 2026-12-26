@@ -36,6 +36,21 @@ describe('static', () => {
     expect(await issuesOf(scene.t.bake((k) => pose(scene, k)), 'static')).toEqual([]);
   });
 
+  test('sees a change in optical zoom', async () => {
+    const { t } = still();
+    expect(await issuesOf(t.bake((k) => { t.camera.zoom = 1 + k / 60; }), 'static')).toEqual([]);
+  });
+
+  test('stays static when zoom and fov keep the same view', async () => {
+    const { t } = still();
+    const halfAngle = Math.tan(t.camera.fov * Math.PI / 360);
+    const baked = t.bake((k) => {
+      t.camera.zoom = 1 + k / 60;
+      t.camera.fov = Math.atan(halfAngle * t.camera.zoom) * 360 / Math.PI;
+    });
+    expect(await issuesOf(baked, 'static')).toHaveLength(1);
+  });
+
   test('stays silent when only a light moves, or the scene allows it', async () => {
     const { t } = still();
     const lamp = new PointLight();
