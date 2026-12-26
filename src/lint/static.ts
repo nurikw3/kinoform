@@ -3,7 +3,7 @@ import type { BakedScene, LintIssue } from '../core/types.ts';
 import { lookOf, surroundingsOf } from './look.ts';
 import { isAllowed, isVisible } from './shared.ts';
 
-/** Matrix element or fov change below which nothing is seen to move. */
+/** Matrix element or effective fov change below which nothing is seen to move. */
 const UNCHANGED = 1e-4;
 
 type Drawable = Object3D & { isMesh?: boolean; isLine?: boolean; isPoints?: boolean; isSprite?: boolean; isLight?: boolean; isBone?: boolean };
@@ -20,7 +20,7 @@ function watched(baked: BakedScene): Object3D[] {
 function snapshot(baked: BakedScene, objects: readonly Object3D[]): number[][] {
   const poses = objects.map((object) => (isVisible(object) ? [...object.matrixWorld.elements, ...lookOf(object)] : []));
   const { camera, scene } = baked;
-  return [...poses, [...camera.matrixWorld.elements, camera.fov, ...surroundingsOf(scene)]];
+  return [...poses, [...camera.matrixWorld.elements, camera.getEffectiveFOV(), ...surroundingsOf(scene)]];
 }
 
 function isSame(a: number[][], b: number[][]): boolean {
